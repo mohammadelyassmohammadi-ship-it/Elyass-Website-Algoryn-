@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الگورین (Algoryn) — زبان برنامه‌نویسی سریع، امن و چندمنظوره</title>
+  <meta name="description" content="الگورین: زبانی مدرن با تمرکز بر سادگی، سرعت، امنیت و کتابخانه‌های بومی. معرفی، ویژگی‌ها، نمونه کد، و مخاطبان هدف." />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  :root{
+  --bg: #0b1020;
+  --card: rgba(255,255,255,.06);
+  --muted: #a9b0c7;
+  --text: #e6e9f7;
+  --primary: #7c4dff;
+  --accent: #00e5ff;
+  --ring: rgba(124, 77, 255, .4);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+.light{
+  --bg:#f8fafc; --card:#ffffff; --muted:#5b6378; --text:#111827; --primary:#5b21b6; --accent:#0369a1; --ring: rgba(3,105,161,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: ui-rounded, IRANSans, Vazirmatn, Segoe UI, Roboto, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(124,77,255,.25), transparent 60%),
+              radial-gradient(900px 500px at 10% 10%, rgba(0,229,255,.18), transparent 60%),
+              var(--bg);
+  color:var(--text); line-height:1.75;
+  overflow-x:hidden;
+}
+a{color:inherit; text-decoration:none}
+.container{max-width:1200px; margin:0 auto; padding:0 20px}
+header{
+  position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(12px);
+  background: linear-gradient(180deg, rgba(11,16,32,.85), rgba(11,16,32,.45));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.light header{background: linear-gradient(180deg, rgba(248,250,252,.9), rgba(248,250,252,.6)); border-bottom:1px solid rgba(17,24,39,.06)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+.logo{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:#fff;
+  background: conic-gradient(from 180deg, var(--primary), var(--accent));
+  box-shadow: 0 6px 18px rgba(124,77,255,.35), inset 0 0 30px rgba(255,255,255,.12);
+}
+.navlinks{display:flex; gap:10px; flex-wrap:wrap}
+.navlinks a{padding:8px 12px; border-radius:12px; font-weight:600; opacity:.9}
+.navlinks a:hover{background:var(--card)}
+.actions{display:flex; gap:10px}
+.btn{border:none; cursor:pointer; border-radius:14px; padding:10px 16px; font-weight:700; transition:.2s; box-shadow: var(--shadow)}
+.btn-primary{background:linear-gradient(90deg, var(--primary), var(--accent)); color:#0b1020}
+.btn-ghost{background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,.08)}
+.btn:hover{transform:translateY(-1px)}
+.toggle{width:44px; height:44px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:var(--card)}
+
+.hero{position:relative; padding:80px 0 40px}
+.title{font-size: clamp(28px, 4.5vw, 56px); margin:0 0 10px; line-height:1.2}
+.subtitle{font-size: clamp(16px, 2.1vw, 20px); color:var(--muted); max-width:850px}
+.hero-cards{display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; margin-top:28px}
+.card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow: var(--shadow)}
+.card.gradient{background: linear-gradient(145deg, rgba(124,77,255,.14), rgba(0,229,255,.12));}
+
+.hero .a{grid-column: span 7}
+.hero .b{grid-column: span 5}
+.hero .c{grid-column: span 4}
+.hero .d{grid-column: span 4}
+.hero .e{grid-column: span 4}
+
+@media (max-width: 900px){
+  .hero-cards{grid-template-columns:1fr}
+  .hero .a,.hero .b,.hero .c,.hero .d,.hero .e{grid-column: auto}
+}
+
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px}
+.kpi{padding:14px 16px; border-radius:14px; background:rgba(0,0,0,.2); border:1px dashed rgba(255,255,255,.08)}
+.kpi strong{font-size:20px}
+@media (max-width: 800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:50px 0}
+h2{margin:0 0 14px; font-size:clamp(22px,3vw,30px)}
+p.lead{color:var(--muted); max-width:880px}
+
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+.feature{padding:18px; border-radius:var(--radius); background:var(--card); border:1px solid rgba(255,255,255,.08)}
+.feature h3{margin:0 0 8px; font-size:18px}
+@media (max-width: 1000px){.features{grid-template-columns:repeat(2,1fr)}}
+@media (max-width: 680px){.features{grid-template-columns:1fr}}
+
+.code{position:relative; background:#0a0f1c; border-radius:16px; border:1px solid rgba(124,77,255,.35); padding:16px; overflow:auto; box-shadow: var(--shadow)}
+.light .code{background:#0b1224}
+pre{margin:0; white-space:pre; direction:ltr; text-align:left; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:14px}
+.codebar{display:flex; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px}
+.badges{display:flex; gap:8px; flex-wrap:wrap}
+.badge{Padding:6px 10px; border-radius:999px; background:linear-gradient(90deg, rgba(124,77,255,.18), rgba(0,229,255,.18)); border:1px solid rgba(124,77,255,.35); font-size:12px}
+.copy{border:none; border-radius:10px; padding:8px 10px; background:var(--card); color:var(--text); cursor:pointer}
+
+.grid-2{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px}
+@media (max-width: 920px){.grid-2{grid-template-columns:1fr}}
+
+.list{display:grid; gap:10px}
+.list li{list-style:none; padding:12px 14px; border-radius:14px; background:var(--card); border:1px solid rgba(255,255,255,.08)}
+
+footer{padding:40px 0; color:var(--muted); border-top:1px solid rgba(255,255,255,.08)}
+
+/* Fancy particles */
+.particles{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+.dot{position:absolute; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #fff, rgba(255,255,255,.3) 60%, transparent 70%); opacity:.4; animation: float 14s linear infinite}
+@keyframes float{to{transform:translateY(-120vh) translateX(10vw); opacity:.2}}
+/* reveal */
+.reveal{opacity:0; transform: translateY(12px); transition: .6s ease}
+.reveal.show{opacity:1; transform: translateY(0)}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>Algoryn — الگورین</div>
+      </div>
+      <nav class="navlinks">
+        <a href="#vision">چشم‌انداز</a>
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#why">چرا الگورین</a>
+        <a href="#audience">مخاطبان</a>
+        <a href="#sample">نمونه کد</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" class="toggle" title="تغییر تم" aria-label="Toggle Theme">☼</button>
+        <a class="btn btn-primary" href="#download">دانلود / مستندات</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="particles" aria-hidden="true"></div>
+      <div class="container">
+        <h1 class="title reveal">زبان برنامه‌نویسی الگورین (Algoryn)</h1>
+        <p class="subtitle reveal">
+          الگورین برگرفته از واژه‌ی Algorithm است؛ اما فقط برای الگوریتم‌ها نیست. ابزاری همه‌جانبه برای ساخت نرم‌افزارهای مدرن، سریع و امن — پلی میان تفکر الگوریتمی و توسعهٔ حرفه‌ای.
+        </p>
+
+        <div class="hero-cards">
+          <div class="card gradient a reveal">
+            <h3 style="margin-top:0">چشم‌انداز الگورین</h3>
+            <p>دنیای امروز به زبانی نیاز دارد که هم ساده و آموزنده باشد و هم در پروژه‌های بزرگ و پیچیده بدرخشد. الگورین دقیقاً با همین فلسفه متولد شده است.</p>
+            <div class="kpis">
+              <div class="kpi"><strong>ساده</strong><div>سینتکس روان برای شروع سریع</div></div>
+              <div class="kpi"><strong>سریع</strong><div>کارایی سطح‌پایین با راحتی سطح‌بالا</div></div>
+              <div class="kpi"><strong>ایمن</strong><div>حافظه مدیریت‌شده و خطاپذیری کم</div></div>
+              <div class="kpi"><strong>چندنقش</strong><div>از آموزش تا صنعت</div></div>
+            </div>
+          </div>
+          <div class="card b reveal">
+            <h3 style="margin-top:0">کتابخانه‌های بومی</h3>
+            <p>ریاضی، شبکه، فایل‌سیستم، داده‌کاوی، گرافیک و هوش مصنوعی — بدون اتکا به ابزارهای خارجی.</p>
+            <ul class="list" style="margin:0">
+              <li>گرافیک داخلی برای رابط‌های مدرن</li>
+              <li>ابزارهای داده و هوش مصنوعی آمادهٔ استفاده</li>
+              <li>شبکه و فایل‌سیستم با API ساده</li>
+            </ul>
+          </div>
+          <div class="card c reveal">
+            <h4 style="margin:0 0 6px">اجرای مستقل روی ویندوز</h4>
+            <p style="margin:0">بی‌نیاز از ماشین مجازی — سبک، سریع، در دسترس.</p>
+          </div>
+          <div class="card d reveal">
+            <h4 style="margin:0 0 6px">امنیت و پایداری</h4>
+            <p style="margin:0">حذف خطاهای رایج و حفاظت در برابر نفوذ با مکانیزم‌های داخلی.</p>
+          </div>
+          <div class="card e reveal">
+            <h4 style="margin:0 0 6px">چندمنظوره</h4>
+            <p style="margin:0">از الگوریتم‌های ساده تا اپ‌های گرافیکی، پردازش داده و برنامه‌های سیستمی.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="container grid-2">
+        <div class="card reveal">
+          <h2>✨ چشم‌انداز الگورین</h2>
+          <p class="lead">برای دانشجویان تازه‌کار، مهندسان سیستم‌های سریع و ایمن، و توسعه‌دهندگانی که به انعطاف‌پذیری و کتابخانه‌های غنی نیاز دارند.</p>
+          <ul class="list" style="margin-top:12px">
+            <li>مناسب برای یادگیری اصولی و سریع</li>
+            <li>آماده برای پروژه‌های پیچیده و صنعتی</li>
+            <li>با نگاه جهانی و ریشه‌ای بومی</li>
+          </ul>
+        </div>
+        <div class="card gradient reveal">
+          <h2>🌟 چرا الگورین؟</h2>
+          <p class="lead">کدنویسی باید ساده باشد؛ امنیت باید در قلب زبان باشد؛ و سرعت نباید قربانی راحتی شود.</p>
+          <ul class="list" style="margin-top:12px">
+            <li>سینتکس تمیز و خوانا</li>
+            <li>کارایی بالا در کنار توسعهٔ آسان</li>
+            <li>زبان مناسب هم برای آموزش و هم صنعت</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="reveal">⚡ ویژگی‌های کلیدی</h2>
+        <p class="lead reveal">طراحی‌شده برای سرعت، امنیت، چندمنظوره بودن و تجربهٔ توسعهٔ دلنشین.</p>
+        <div class="features">
+          <div class="feature reveal"><h3>سینتکس مدرن و روان</h3><p>یادگیری سریع با قواعدی ساده اما قدرتمند برای مدیریت پروژه‌های بزرگ.</p></div>
+          <div class="feature reveal"><h3>سرعت و کارایی بالا</h3><p>بهینه‌سازی‌شده برای اجرا همانند زبان‌های سطح پایین با راحتی سطح بالا.</p></div>
+          <div class="feature reveal"><h3>چندمنظوره</h3><p>از الگوریتم تا گرافیک، پردازش داده، هوش مصنوعی و سیستم‌های سطح پایین.</p></div>
+          <div class="feature reveal"><h3>امنیت و پایداری</h3><p>مدل حافظهٔ مدیریت‌شده و سیستم‌های حفاظتی برای کاهش خطا و نفوذ.</p></div>
+          <div class="feature reveal"><h3>توانایی گرافیکی</h3><p>کتابخانه‌های داخلی برای ساخت رابط‌های کاربری مدرن و زیبا.</p></div>
+          <div class="feature reveal"><h3>کتابخانه‌های بومی</h3><p>ریاضی، شبکه، فایل‌سیستم، داده‌کاوی، گرافیک و AI به‌صورت پیش‌فرض.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card reveal">
+            <h2>نمونه کد الگورین</h2>
+            <p class="lead">اولین برنامهٔ شما با ساختار ساده و قابل‌خواندن.</p>
+            <div class="code">
+              <div class="codebar">
+                <div class="badges">
+                  <span class="badge">program</span>
+                  <span class="badge">function</span>
+                  <span class="badge">IO</span>
+                </div>
+                <button class="copy" data-copy-target="#snippet">کپی</button>
+              </div>
+<pre id="snippet">program Main {
+  function main () {
+    print("...");
+    println("...");
+  }
+}
+</pre>
+            </div>
+          </div>
+          <div class="card gradient reveal">
+            <h2>برای چه کسانی ساخته شده؟</h2>
+            <ul class="list">
+              <li>کسانی که می‌خواهند اولین قدم‌ها را محکم بردارند.</li>
+              <li>پژوهشگرانی که سرعت و امنیت برای آزمایش ایده‌ها می‌خواهند.</li>
+              <li>توسعه‌دهندگانی که دنبال جایگزینی تازه و قدرتمند هستند.</li>
+              <li>شرکت‌هایی که به سرعت، امنیت و پایداری اهمیت می‌دهند.</li>
+            </ul>
+            <div class="card" style="margin-top:14px">
+              <h3 id="download" style="margin-top:0">دانلود و مستندات</h3>
+              <p class="lead" style="margin:0">بستهٔ نصب ویندوز، راهنمای شروع سریع، و مرجع زبان — به‌زودی.</p>
+              <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+                <a class="btn btn-primary" href="#">دانلود نسخه آزمایشی</a>
+                <a class="btn btn-ghost" href="#">خواندن مستندات</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <h2 class="reveal">پیام الگورین</h2>
+        <p class="lead reveal">الگورین یک زبان بومی با نگاهی جهانی است: زیبا، سریع، امن و کاربردی — نه فقط برای نوشتن الگوریتم، بلکه برای ساختن آیندهٔ دیجیتال.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center">
+        <div>© <span id="year"></span> Algoryn — همهٔ حقوق محفوظ است.</div>
+        <div style="display:flex; gap:8px; align-items:center">
+          <a class="btn btn-ghost" href="#vision">بالا</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const themeBtn = document.getElementById('theme');
+const saved = localStorage.getItem('theme');
+if(saved === 'light'){ document.documentElement.classList.add('light'); }
+themeBtn.addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+  const isLight = document.documentElement.classList.contains('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  themeBtn.textContent = isLight ? '☾' : '☼';
+});
+themeBtn.textContent = document.documentElement.classList.contains('light') ? '☾' : '☼';
+
+// copy snippet
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.querySelector(btn.dataset.copyTarget);
+    const text = target.innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+      const old = btn.textContent; btn.textContent = 'کپی شد';
+      setTimeout(()=> btn.textContent = old, 1200);
+    });
+  });
+});
+
+// particles
+const holder = document.querySelector('.particles');
+for(let i=0;i<40;i++){
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.style.left = Math.random()*100 + 'vw';
+  d.style.top = 60 + Math.random()*40 + 'vh';
+  d.style.animationDelay = (Math.random()*-14)+'s';
+  d.style.opacity = .25 + Math.random()*.35;
+  d.style.transform = `scale(${.6 + Math.random()*1.2})`;
+  holder.appendChild(d);
+}
+
+// reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+// year
+document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
